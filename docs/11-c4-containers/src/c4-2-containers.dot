@@ -1,0 +1,37 @@
+digraph G {
+  rankdir=TB; nodesep=0.7; ranksep=1.15; pad=0.3; dpi=120; splines=true; compound=true; newrank=true;
+  node [fontname="Liberation Sans"]; edge [fontname="Liberation Sans", fontsize=10, color="#444444", arrowsize=0.9, penwidth=1.2];
+
+  client [shape=box, style="rounded,filled", fillcolor="#08427B", color="#08427B", label=<<table border="0" cellborder="0" cellspacing="1"><tr><td><font point-size="14" color="white"><b>Клиент</b></font></td></tr><tr><td><font point-size="10" color="white">[Person]</font></td></tr><tr><td><font point-size="11" color="white">Арендует автомобили</font></td></tr></table>>, margin="0.2,0.12"];
+  staff [shape=box, style="rounded,filled", fillcolor="#08427B", color="#08427B", label=<<table border="0" cellborder="0" cellspacing="1"><tr><td><font point-size="14" color="white"><b>Сотрудники</b></font></td></tr><tr><td><font point-size="10" color="white">[Person]</font></td></tr><tr><td><font point-size="11" color="white">Менеджер проката, техник,<br/>администратор</font></td></tr></table>>, margin="0.2,0.12"];
+  subgraph cluster_sys { label=<<b>Система каршеринга</b>>; fontname="Liberation Sans"; fontsize=15; style="dashed,rounded"; color="#555555"; margin=24;
+  app [shape=box, style="rounded,filled", fillcolor="#438DD5", color="#438DD5", label=<<table border="0" cellborder="0" cellspacing="1"><tr><td><font point-size="14" color="white"><b>Мобильное приложение</b></font></td></tr><tr><td><font point-size="10" color="white">[Контейнер: Flutter, Android и iOS]</font></td></tr><tr><td><font point-size="11" color="white">Одно приложение для всех ролей,<br/>интерфейс зависит от роли.<br/>Камера, геолокация, push</font></td></tr></table>>, margin="0.2,0.12"];
+  api [shape=box, style="rounded,filled", fillcolor="#438DD5", color="#438DD5", label=<<table border="0" cellborder="0" cellspacing="1"><tr><td><font point-size="14" color="white"><b>Backend API</b></font></td></tr><tr><td><font point-size="10" color="white">[Контейнер: Python, FastAPI (предварительно)]</font></td></tr><tr><td><font point-size="11" color="white">Модульный монолит: клиенты, парк, аренда,<br/>расчёты, инциденты и поддержка, сотрудники.<br/>Бизнес-правила БП, права по ролям</font></td></tr></table>>, margin="0.2,0.12"];
+  worker [shape=box, style="rounded,filled", fillcolor="#438DD5", color="#438DD5", label=<<table border="0" cellborder="0" cellspacing="1"><tr><td><font point-size="14" color="white"><b>Фоновый обработчик</b></font></td></tr><tr><td><font point-size="10" color="white">[Контейнер: та же кодовая база, что у Backend API]</font></td></tr><tr><td><font point-size="11" color="white">Таймеры: бронь 15 минут, ручная проверка<br/>30 минут, оспаривание 10 дней.<br/>Отправка уведомлений</font></td></tr></table>>, margin="0.2,0.12"];
+  db [shape=cylinder, style="filled", fillcolor="#438DD5", color="#438DD5", label=<<table border="0" cellborder="0" cellspacing="1"><tr><td><font point-size="14" color="white"><b>База данных</b></font></td></tr><tr><td><font point-size="10" color="white">[Контейнер: PostgreSQL + PostGIS]</font></td></tr><tr><td><font point-size="11" color="white">Клиенты, автомобили, брони, аренды,<br/>платежи, начисления, инциденты, заявки,<br/>границы зоны обслуживания</font></td></tr></table>>, margin="0.2,0.12"];
+  files [shape=cylinder, style="filled", fillcolor="#438DD5", color="#438DD5", label=<<table border="0" cellborder="0" cellspacing="1"><tr><td><font point-size="14" color="white"><b>Файловое хранилище</b></font></td></tr><tr><td><font point-size="10" color="white">[Контейнер: S3-совместимое, шифрование]</font></td></tr><tr><td><font point-size="11" color="white">Фото документов и фотоосмотров</font></td></tr></table>>, margin="0.2,0.12"];
+  }
+  docs [shape=box, style="rounded,filled", fillcolor="#8C8C8C", color="#8C8C8C", label=<<table border="0" cellborder="0" cellspacing="1"><tr><td><font point-size="14" color="white"><b>Сервис проверки документов</b></font></td></tr><tr><td><font point-size="10" color="white">[Внешняя система]</font></td></tr><tr><td><font point-size="11" color="white">Паспорт и водительское<br/>удостоверение</font></td></tr></table>>, margin="0.2,0.12"];
+  sms [shape=box, style="rounded,filled", fillcolor="#8C8C8C", color="#8C8C8C", label=<<table border="0" cellborder="0" cellspacing="1"><tr><td><font point-size="14" color="white"><b>СМС-сервис</b></font></td></tr><tr><td><font point-size="10" color="white">[Внешняя система]</font></td></tr><tr><td><font point-size="11" color="white">Коды подтверждения</font></td></tr></table>>, margin="0.2,0.12"];
+  pay [shape=box, style="rounded,filled", fillcolor="#8C8C8C", color="#8C8C8C", label=<<table border="0" cellborder="0" cellspacing="1"><tr><td><font point-size="14" color="white"><b>Платёжный шлюз</b></font></td></tr><tr><td><font point-size="10" color="white">[Внешняя система]</font></td></tr><tr><td><font point-size="11" color="white">Блокировка, списание,<br/>возврат</font></td></tr></table>>, margin="0.2,0.12"];
+  tel [shape=box, style="rounded,filled", fillcolor="#8C8C8C", color="#8C8C8C", label=<<table border="0" cellborder="0" cellspacing="1"><tr><td><font point-size="14" color="white"><b>Телематика автомобиля</b></font></td></tr><tr><td><font point-size="10" color="white">[Внешняя система]</font></td></tr><tr><td><font point-size="11" color="white">Геопозиция, топливо,<br/>открытие и закрытие</font></td></tr></table>>, margin="0.2,0.12"];
+  push [shape=box, style="rounded,filled", fillcolor="#8C8C8C", color="#8C8C8C", label=<<table border="0" cellborder="0" cellspacing="1"><tr><td><font point-size="14" color="white"><b>Сервис push-уведомлений</b></font></td></tr><tr><td><font point-size="10" color="white">[Внешняя система]</font></td></tr><tr><td><font point-size="11" color="white">Уведомления на телефоны</font></td></tr></table>>, margin="0.2,0.12"];
+  client -> app [label=<Использует>];
+  staff -> app [label=<Использует>];
+  app -> api [label=<HTTPS, REST (JSON)>];
+  app -> files [label=<HTTPS: загрузка фото<br/>по временной ссылке>];
+  api -> db [label=<SQL по TCP>];
+  api -> files [label=<S3 API: выдаёт временные<br/>ссылки, читает фото>];
+  worker -> db [label=<SQL по TCP: читает задачи,<br/>меняет статусы>];
+  api -> docs [label=<HTTPS>];
+  api -> sms [label=<HTTPS>];
+  api -> pay [label=<HTTPS: запросы;<br/>webhook: результаты>, dir=both];
+  api -> tel [label=<HTTPS: команды;<br/>webhook: события>, dir=both];
+  worker -> push [label=<HTTPS>];
+  worker -> pay [label=<HTTPS: списания<br/>по таймерам>];
+  { rank=same; client; staff; }
+  { rank=same; push; pay; docs; sms; tel; }
+  push -> pay -> docs -> sms -> tel [style=invis];
+  { rank=same; worker; files; db; }
+  worker -> files -> db [style=invis];
+}
