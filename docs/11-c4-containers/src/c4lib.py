@@ -3,7 +3,7 @@ import subprocess
 
 FONT = 'Liberation Sans'
 COL = {'person': ('#08427B', 'white'), 'system': ('#1168BD', 'white'),
-       'external': ('#8C8C8C', 'white'), 'container': ('#438DD5', 'white'),
+       'external': ('#8C8C8C', 'white'), 'container': ('#438DD5', 'white'), 'component': ('#85BBF0', '#000000'),
        'db': ('#438DD5', 'white')}
 
 def node(id, kind, name, tech, desc, width=2.6):
@@ -11,12 +11,12 @@ def node(id, kind, name, tech, desc, width=2.6):
     shape = 'cylinder' if kind == 'db' else 'box'
     style = 'filled' if kind == 'db' else 'rounded,filled'
     tag = {'person': 'Person', 'system': 'Программная система', 'external': 'Внешняя система',
-           'container': 'Контейнер', 'db': 'Контейнер'}[kind]
+           'container': 'Контейнер', 'db': 'Контейнер', 'component': 'Компонент'}[kind]
     tline = f'[{tag}' + (f': {tech}' if tech else '') + ']'
     desc_html = '<br/>'.join(desc.split('\n'))
     lab = (f'<<table border="0" cellborder="0" cellspacing="1"><tr><td><font point-size="14" color="{fc}"><b>{name.replace(chr(10), '<br/>')}</b></font></td></tr>'
            f'<tr><td><font point-size="10" color="{fc}">{tline}</font></td></tr>'
-           f'<tr><td><font point-size="11" color="{fc}">{desc_html}</font></td></tr></table>>')
+           + (f'<tr><td><font point-size="11" color="{fc}">{desc_html}</font></td></tr>' if desc.strip() else '') + '</table>>')
     return (f'  {id} [shape={shape}, style="{style}", fillcolor="{fill}", color="{fill}", label={lab}, margin="0.2,0.12"];')
 
 def edge(a, b, label, both=False, style=''):

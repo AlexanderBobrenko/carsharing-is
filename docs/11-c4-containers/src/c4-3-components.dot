@@ -1,0 +1,61 @@
+digraph G {
+  rankdir=TB; nodesep=0.7; ranksep=1.15; pad=0.3; dpi=120; splines=true; compound=true; newrank=true;
+  node [fontname="Liberation Sans"]; edge [fontname="Liberation Sans", fontsize=10, color="#444444", arrowsize=0.9, penwidth=1.2];
+
+  app [shape=box, style="rounded,filled", fillcolor="#438DD5", color="#438DD5", label=<<table border="0" cellborder="0" cellspacing="1"><tr><td><font point-size="14" color="white"><b>Мобильное приложение</b></font></td></tr><tr><td><font point-size="10" color="white">[Контейнер: Flutter]</font></td></tr><tr><td><font point-size="11" color="white">Клиенты и сотрудники</font></td></tr></table>>, margin="0.2,0.12"];
+  subgraph cluster_api { label=<<b>Контейнер: Backend API (модульный монолит)</b>>; fontname="Liberation Sans"; fontsize=15; style="dashed,rounded"; color="#555555"; margin=24;
+  api [shape=box, style="rounded,filled", fillcolor="#85BBF0", color="#85BBF0", label=<<table border="0" cellborder="0" cellspacing="1"><tr><td><font point-size="14" color="#000000"><b>API-слой</b></font></td></tr><tr><td><font point-size="10" color="#000000">[Компонент: REST, авторизация]</font></td></tr><tr><td><font point-size="11" color="#000000">Принимает запросы приложения,<br/>проверяет роль и ключ идемпотентности</font></td></tr></table>>, margin="0.2,0.12"];
+  sched [shape=box, style="rounded,filled", fillcolor="#85BBF0", color="#85BBF0", label=<<table border="0" cellborder="0" cellspacing="1"><tr><td><font point-size="14" color="#000000"><b>Планировщик</b></font></td></tr><tr><td><font point-size="10" color="#000000">[Компонент: таймеры]</font></td></tr><tr><td><font point-size="11" color="#000000">Бронь 15 минут, ручная проверка 30 минут,<br/>оспаривание 10 дней. Задачу выполняет<br/>один экземпляр (блокировка в базе)</font></td></tr></table>>, margin="0.2,0.12"];
+  m_cl [shape=box, style="rounded,filled", fillcolor="#85BBF0", color="#85BBF0", label=<<table border="0" cellborder="0" cellspacing="1"><tr><td><font point-size="14" color="#000000"><b>Модуль «Клиенты»</b></font></td></tr><tr><td><font point-size="10" color="#000000">[Компонент: бизнес-модуль]</font></td></tr><tr><td><font point-size="11" color="#000000">Клиент, документы, договор</font></td></tr></table>>, margin="0.2,0.12"];
+  m_rt [shape=box, style="rounded,filled", fillcolor="#85BBF0", color="#85BBF0", label=<<table border="0" cellborder="0" cellspacing="1"><tr><td><font point-size="14" color="#000000"><b>Модуль «Аренда»</b></font></td></tr><tr><td><font point-size="10" color="#000000">[Компонент: бизнес-модуль]</font></td></tr><tr><td><font point-size="11" color="#000000">Бронь, аренда, осмотр, тариф</font></td></tr></table>>, margin="0.2,0.12"];
+  m_fl [shape=box, style="rounded,filled", fillcolor="#85BBF0", color="#85BBF0", label=<<table border="0" cellborder="0" cellspacing="1"><tr><td><font point-size="14" color="#000000"><b>Модуль «Парк»</b></font></td></tr><tr><td><font point-size="10" color="#000000">[Компонент: бизнес-модуль]</font></td></tr><tr><td><font point-size="11" color="#000000">Автомобиль, зона, заявки</font></td></tr></table>>, margin="0.2,0.12"];
+  m_pay [shape=box, style="rounded,filled", fillcolor="#85BBF0", color="#85BBF0", label=<<table border="0" cellborder="0" cellspacing="1"><tr><td><font point-size="14" color="#000000"><b>Модуль «Расчёты»</b></font></td></tr><tr><td><font point-size="10" color="#000000">[Компонент: бизнес-модуль]</font></td></tr><tr><td><font point-size="11" color="#000000">Платёж, начисление</font></td></tr></table>>, margin="0.2,0.12"];
+  m_inc [shape=box, style="rounded,filled", fillcolor="#85BBF0", color="#85BBF0", label=<<table border="0" cellborder="0" cellspacing="1"><tr><td><font point-size="14" color="#000000"><b>Модуль «Инциденты<br/>и поддержка»</b></font></td></tr><tr><td><font point-size="10" color="#000000">[Компонент: бизнес-модуль]</font></td></tr><tr><td><font point-size="11" color="#000000">Инцидент, обращение</font></td></tr></table>>, margin="0.2,0.12"];
+  m_emp [shape=box, style="rounded,filled", fillcolor="#85BBF0", color="#85BBF0", label=<<table border="0" cellborder="0" cellspacing="1"><tr><td><font point-size="14" color="#000000"><b>Модуль «Сотрудники»</b></font></td></tr><tr><td><font point-size="10" color="#000000">[Компонент: бизнес-модуль]</font></td></tr><tr><td><font point-size="11" color="#000000">Сотрудники, роли и права</font></td></tr></table>>, margin="0.2,0.12"];
+  notif [shape=box, style="rounded,filled", fillcolor="#85BBF0", color="#85BBF0", label=<<table border="0" cellborder="0" cellspacing="1"><tr><td><font point-size="14" color="#000000"><b>Уведомления</b></font></td></tr><tr><td><font point-size="10" color="#000000">[Компонент: сквозной компонент]</font></td></tr><tr><td><font point-size="11" color="#000000">Список уведомлений в приложении,<br/>СМС клиентам</font></td></tr></table>>, margin="0.2,0.12"];
+  audit [shape=box, style="rounded,filled", fillcolor="#85BBF0", color="#85BBF0", label=<<table border="0" cellborder="0" cellspacing="1"><tr><td><font point-size="14" color="#000000"><b>Журнал аудита</b></font></td></tr><tr><td><font point-size="10" color="#000000">[Компонент: сквозной компонент]</font></td></tr><tr><td><font point-size="11" color="#000000">Действия сотрудников:<br/>автор, дата, время</font></td></tr></table>>, margin="0.2,0.12"];
+  filesvc [shape=box, style="rounded,filled", fillcolor="#85BBF0", color="#85BBF0", label=<<table border="0" cellborder="0" cellspacing="1"><tr><td><font point-size="14" color="#000000"><b>Доступ к файлам</b></font></td></tr><tr><td><font point-size="10" color="#000000">[Компонент: адаптер]</font></td></tr><tr><td><font point-size="11" color="#000000">Временные ссылки на фото</font></td></tr></table>>, margin="0.2,0.12"];
+  a_docs [shape=box, style="rounded,filled", fillcolor="#85BBF0", color="#85BBF0", label=<<table border="0" cellborder="0" cellspacing="1"><tr><td><font point-size="14" color="#000000"><b>Адаптер проверки<br/>документов</b></font></td></tr><tr><td><font point-size="10" color="#000000">[Компонент: адаптер]</font></td></tr><tr><td><font point-size="11" color="#000000">Заглушка или реальный сервис</font></td></tr></table>>, margin="0.2,0.12"];
+  a_sms [shape=box, style="rounded,filled", fillcolor="#85BBF0", color="#85BBF0", label=<<table border="0" cellborder="0" cellspacing="1"><tr><td><font point-size="14" color="#000000"><b>Адаптер СМС</b></font></td></tr><tr><td><font point-size="10" color="#000000">[Компонент: адаптер]</font></td></tr><tr><td><font point-size="11" color="#000000">Заглушка или реальный сервис</font></td></tr></table>>, margin="0.2,0.12"];
+  a_pay [shape=box, style="rounded,filled", fillcolor="#85BBF0", color="#85BBF0", label=<<table border="0" cellborder="0" cellspacing="1"><tr><td><font point-size="14" color="#000000"><b>Адаптер платёжного<br/>шлюза</b></font></td></tr><tr><td><font point-size="10" color="#000000">[Компонент: адаптер]</font></td></tr><tr><td><font point-size="11" color="#000000">Запросы и webhook</font></td></tr></table>>, margin="0.2,0.12"];
+  a_tel [shape=box, style="rounded,filled", fillcolor="#85BBF0", color="#85BBF0", label=<<table border="0" cellborder="0" cellspacing="1"><tr><td><font point-size="14" color="#000000"><b>Адаптер телематики</b></font></td></tr><tr><td><font point-size="10" color="#000000">[Компонент: адаптер]</font></td></tr><tr><td><font point-size="11" color="#000000">Команды и события</font></td></tr></table>>, margin="0.2,0.12"];
+  }
+  db [shape=cylinder, style="filled", fillcolor="#438DD5", color="#438DD5", label=<<table border="0" cellborder="0" cellspacing="1"><tr><td><font point-size="14" color="white"><b>База данных</b></font></td></tr><tr><td><font point-size="10" color="white">[Контейнер: PostgreSQL + PostGIS]</font></td></tr></table>>, margin="0.2,0.12"];
+  files [shape=cylinder, style="filled", fillcolor="#438DD5", color="#438DD5", label=<<table border="0" cellborder="0" cellspacing="1"><tr><td><font point-size="14" color="white"><b>Файловое хранилище</b></font></td></tr><tr><td><font point-size="10" color="white">[Контейнер: S3]</font></td></tr></table>>, margin="0.2,0.12"];
+  docs [shape=box, style="rounded,filled", fillcolor="#8C8C8C", color="#8C8C8C", label=<<table border="0" cellborder="0" cellspacing="1"><tr><td><font point-size="14" color="white"><b>Сервис проверки<br/>документов</b></font></td></tr><tr><td><font point-size="10" color="white">[Внешняя система]</font></td></tr></table>>, margin="0.2,0.12"];
+  sms [shape=box, style="rounded,filled", fillcolor="#8C8C8C", color="#8C8C8C", label=<<table border="0" cellborder="0" cellspacing="1"><tr><td><font point-size="14" color="white"><b>СМС-сервис</b></font></td></tr><tr><td><font point-size="10" color="white">[Внешняя система]</font></td></tr></table>>, margin="0.2,0.12"];
+  pay [shape=box, style="rounded,filled", fillcolor="#8C8C8C", color="#8C8C8C", label=<<table border="0" cellborder="0" cellspacing="1"><tr><td><font point-size="14" color="white"><b>Платёжный шлюз</b></font></td></tr><tr><td><font point-size="10" color="white">[Внешняя система]</font></td></tr></table>>, margin="0.2,0.12"];
+  tel [shape=box, style="rounded,filled", fillcolor="#8C8C8C", color="#8C8C8C", label=<<table border="0" cellborder="0" cellspacing="1"><tr><td><font point-size="14" color="white"><b>Телематика<br/>автомобиля</b></font></td></tr><tr><td><font point-size="10" color="white">[Внешняя система]</font></td></tr></table>>, margin="0.2,0.12"];
+  app -> api [label=<HTTPS, REST>];
+  api -> m_cl [label=<>];
+  api -> m_rt [label=<>];
+  api -> m_fl [label=<>];
+  api -> m_pay [label=<>];
+  api -> m_inc [label=<>];
+  api -> m_emp [label=<>];
+  sched -> m_rt [label=<>];
+  sched -> m_cl [label=<>];
+  sched -> m_inc [label=<>];
+  m_rt -> m_fl [label=<статус<br/>автомобиля>];
+  m_rt -> m_pay [label=<блокировка<br/>суммы>];
+  m_inc -> m_pay [label=<начисление>];
+  m_cl -> a_docs [label=<>];
+  m_cl -> filesvc [label=<>];
+  m_fl -> a_tel [label=<>];
+  m_pay -> a_pay [label=<>];
+  m_cl -> notif [label=<>];
+  m_rt -> notif [label=<>];
+  m_inc -> notif [label=<>];
+  notif -> a_sms [label=<>];
+  m_pay -> audit [label=<>];
+  m_inc -> audit [label=<>];
+  a_docs -> docs [label=<HTTPS>];
+  a_sms -> sms [label=<HTTPS>];
+  a_pay -> pay [label=<HTTPS, webhook>, dir=both];
+  a_tel -> tel [label=<HTTPS, webhook>, dir=both];
+  filesvc -> files [label=<S3 API>];
+  m_rt -> db [ltail=cluster_api, label=<SQL: каждый модуль работает<br/>только со своими таблицами>];
+  { rank=same; m_cl; m_rt; m_fl; m_pay; m_inc; m_emp; }
+  { rank=same; a_docs; a_sms; a_pay; a_tel; filesvc; }
+  { rank=same; docs; sms; pay; tel; files; }
+}
